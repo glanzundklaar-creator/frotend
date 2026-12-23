@@ -1,10 +1,17 @@
 // Lets the tablet app and the administration open without internet. Data from the server is never stored here.
-const CACHE = 'gk-apps-v1';
+const CACHE = 'gk-apps-v2';
 const PAGES = ['/tablet.html', '/verwaltung.html'];
 const IMAGES = ['/logo.png', '/icon-192.png', '/icon-512.png'];
 
+// Stores the pages together with the scripts and styles they name, so the first start without internet works too.
+async function prepare(cache) {
+  await cache.addAll([...PAGES, ...IMAGES]);
+  const html = await Promise.all(PAGES.map(async (p) => (await cache.match(p)).text()));
+  await cache.addAll([...new Set(html.join('').match(/\/assets\/[\w.-]+\.(?:js|css)/g))]);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll([...PAGES, ...IMAGES])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(prepare).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -26,7 +33,7 @@ async function newestFirst(request, key) {
 
 async function storedFirst(request) {
   const cache = await caches.open(CACHE);
-  const old = await cache.match(request);
+  const old = await cache.match(request, { ignoreVary: true });
   if (old) return old;
   const res = await fetch(request);
   if (res.ok) await cache.put(request, res.clone());

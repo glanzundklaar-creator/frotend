@@ -77,7 +77,7 @@ export default function Navbar({
             <span className="font-display-lg text-[16px] sm:text-[19px] tracking-tight font-extrabold text-slate-900 dark:text-on-surface leading-tight whitespace-nowrap">
               GLANZ <span className="text-primary font-black">& KLAR</span>
             </span>
-            <span className="font-label-caps text-[8.5px] sm:text-[9px] text-slate-500 dark:text-on-surface-variant tracking-[0.16em] uppercase font-semibold opacity-90 whitespace-nowrap hidden min-[360px]:block">
+            <span className="font-label-caps text-[8.5px] sm:text-[9px] text-slate-500 dark:text-on-surface-variant tracking-[0.16em] uppercase font-semibold opacity-90 whitespace-nowrap hidden min-[540px]:block">
               Albert-Einstein-Straße 15 • Bautzen 02625
             </span>
           </div>

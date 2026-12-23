@@ -282,3 +282,6 @@ html:not(.dark) .frosted-input:focus {
   box-shadow: 0 0 20px rgba(2, 132, 199, 0.15) !important;
 }
 
+
+/* Decoration beyond the edge must not make phones zoom the page out. */
+#root { overflow-x: clip; }
