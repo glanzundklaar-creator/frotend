@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #06080c; 
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child { margin-bottom: 0 !important; }
+}
+
+/* Elegant Visible Custom Scrollbar */
+::-webkit-scrollbar { 
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track { 
+  background: rgba(6, 8, 12, 0.9);
+}
+::-webkit-scrollbar-thumb { 
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+  border: 2px solid rgba(6, 8, 12, 0.9);
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: rgba(56, 189, 248, 0.7);
+}
+
+html:not(.dark) ::-webkit-scrollbar-track { 
+  background: #f1f5f9;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb { 
+  background: #94a3b8;
+  border: 2px solid #f1f5f9;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb:hover { 
+  background: #64748b;
+}
+
+/* Light Theme Variables - PURE CRISP WHITE, SLEEK METALLIC SILVER & SKY BLUE */
+html:not(.dark) body { 
+  background-color: #ffffff !important; 
+  color: #475569 !important; /* Polished Silver Slate */
+}
+html:not(.dark) .bg-background { 
+  background-color: #ffffff !important; 
+}
+html:not(.dark) .bg-surface,
+html:not(.dark) .bg-surface\/40,
+html:not(.dark) .bg-surface\/50,
+html:not(.dark) .bg-surface\/60,
+html:not(.dark) .bg-surface\/70,
+html:not(.dark) .bg-surface\/80,
+html:not(.dark) .bg-surface\/90,
+html:not(.dark) .bg-surface\/95 { 
+  background-color: rgba(255, 255, 255, 0.98) !important; 
+}
+html:not(.dark) .bg-surface-container-low { 
+  background-color: #ffffff !important; 
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 4px 20px -2px rgba(148, 163, 184, 0.12);
+}
+html:not(.dark) .bg-surface-container-low\/50 { 
+  background-color: rgba(255, 255, 255, 0.8) !important; 
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .bg-surface-container-low\/70 { 
+  background-color: rgba(255, 255, 255, 0.9) !important; 
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .bg-surface-container-low\/75 { 
+  background-color: rgba(255, 255, 255, 0.92) !important; 
+  border-color: #e2e8f0 !important;
+}
+html:not(.dark) .bg-surface-container-low\/80 { 
+  background-color: rgba(255, 255, 255, 0.95) !important; 
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .bg-surface-container-highest { 
+  background-color: #f8fafc !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/30 { 
+  background-color: rgba(248, 250, 252, 0.5) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/40 { 
+  background-color: rgba(248, 250, 252, 0.6) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/50 { 
+  background-color: rgba(248, 250, 252, 0.75) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/60 { 
+  background-color: rgba(248, 250, 252, 0.85) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/80 { 
+  background-color: rgba(248, 250, 252, 0.92) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/90 { 
+  background-color: rgba(248, 250, 252, 0.95) !important; 
+  border-color: #cbd5e1 !important;
+}
+html:not(.dark) .bg-surface-container-highest\/95 { 
+  background-color: rgba(248, 250, 252, 0.98) !important; 
+  border-color: #cbd5e1 !important;
+}
+
+/* Light Theme: All Texts in Polished Metallic Silver Titanium so they stand out clearly */
+html:not(.dark) .text-on-surface { 
+  color: #334155 !important; /* Polished Silver Titanium (Crisp & Readable on White) */
+}
+html:not(.dark) .text-on-surface-variant { 
+  color: #64748b !important; /* Metallic Cool Silver */
+}
+html:not(.dark) h1, html:not(.dark) h2, html:not(.dark) h3, html:not(.dark) h4, html:not(.dark) h5, html:not(.dark) h6 {
+  color: #334155 !important;
+}
+html:not(.dark) p {
+  color: #64748b;
+}
+
+html:not(.dark) .border-outline-variant { 
+  border-color: #e2e8f0 !important; 
+}
+html:not(.dark) .border-outline-variant\/10,
+html:not(.dark) .border-outline-variant\/20,
+html:not(.dark) .border-outline-variant\/30 { 
+  border-color: #e2e8f0 !important; 
+}
+
+/* Light Theme: Sky Blue & Silver Accents */
+html:not(.dark) .text-primary { 
+  color: #0284c7 !important; 
+}
+html:not(.dark) .border-primary,
+html:not(.dark) .border-primary\/20,
+html:not(.dark) .border-primary\/30,
+html:not(.dark) .border-primary\/40 { 
+  border-color: rgba(14, 165, 233, 0.35) !important; 
+}
+html:not(.dark) .bg-primary { 
+  background-color: #0284c7 !important; 
+  color: #ffffff !important;
+}
+
+/* Icons in Rich Luxury Gold */
+.material-symbols-outlined {
+  color: #f59e0b; /* Vibrant Luxury Gold */
+  transition: color 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+  filter: drop-shadow(0 0 3px rgba(245, 158, 11, 0.3));
+}
+
+/* Red icons for offers / percentages stay red */
+.text-red-500 .material-symbols-outlined,
+.material-symbols-outlined.text-red-500 {
+  color: #ef4444 !important;
+  filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.4)) !important;
+}
+
+/* Solid buttons with white text where high contrast is required */
+button.bg-primary .material-symbols-outlined,
+a.bg-primary .material-symbols-outlined,
+.bg-primary > .material-symbols-outlined,
+.bg-red-500 .material-symbols-outlined {
+  color: #ffffff !important;
+  filter: none !important;
+}
+
+/* Floating Clean Elements Layer */
+.floating-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+.floating-box {
+  position: absolute;
+  color: var(--primary, #38bdf8);
+  opacity: 0.25;
+  bottom: -100px;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  font-family: 'Cairo', 'Manrope', sans-serif;
+}
+[dir="ltr"] {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* FAQ Accordion */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+/* Prestigious Frosted Glass Utilities (الزجاج المصنفر الفاخر) */
+.frosted-glass {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+}
+
+html:not(.dark) .frosted-glass {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border: 1px solid rgba(226, 232, 240, 0.85) !important;
+  box-shadow: 0 10px 30px -5px rgba(148, 163, 184, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+}
+
+.frosted-glass-premium {
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%), rgba(11, 15, 25, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+  position: relative;
+}
+
+.frosted-glass-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+html:not(.dark) .frosted-glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.8) 100%) !important;
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 20px 45px -10px rgba(148, 163, 184, 0.18), inset 0 1px 2px rgba(255, 255, 255, 1) !important;
+}
+
+html:not(.dark) .frosted-glass-premium::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%) !important;
+}
+
+.frosted-input {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.frosted-input:focus {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+}
+
+html:not(.dark) .frosted-input {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(203, 213, 225, 0.9) !important;
+}
+
+html:not(.dark) .frosted-input:focus {
+  background: #ffffff !important;
+  border-color: rgba(2, 132, 199, 0.6) !important;
+  box-shadow: 0 0 20px rgba(2, 132, 199, 0.15) !important;
+}
+
