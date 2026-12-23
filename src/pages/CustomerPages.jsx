@@ -241,7 +241,7 @@ export function PrivacyPage() {
       <Address c={c} />
       <p>E-Mail: <a href={`mailto:${c.email}`}>{c.email}</a>, Telefon: {c.phone}</p>
       <h2>2. Besuch dieser Website</h2>
-      <p>Beim Aufruf verarbeiten unsere technischen Dienstleister Ihre IP-Adresse, Zeitpunkt, aufgerufene Seite und Angaben zu Ihrem Browser. Das ist nötig, um die Website auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Website wird bei Netlify gehostet, der Server für Formulare und Angebote bei Render, die Datenbank bei MongoDB Atlas. Dabei können Daten in die USA übermittelt werden.</p>
+      <p>Beim Aufruf verarbeiten unsere technischen Dienstleister Ihre IP-Adresse, Zeitpunkt, aufgerufene Seite und Angaben zu Ihrem Browser. Das ist nötig, um die Website auszuliefern und vor Angriffen zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Website wird bei Vercel gehostet, der Server für Formulare und Angebote bei Render, die Datenbank bei MongoDB Atlas. Dabei können Daten in die USA übermittelt werden.</p>
       <p>Wir setzen keine Werbe- oder Analyse-Cookies ein. Schriftarten werden von unserem eigenen Server geladen.</p>
       <h2>3. Anfragen, Angebote und Verträge</h2>
       <p>Wenn Sie uns eine Anfrage senden oder wir ein Angebot für Sie erstellen, verarbeiten wir Name, Anschrift, Telefonnummer, E-Mail-Adresse und Angaben zum Objekt, um das Angebot, den Vertrag und die Rechnung zu erstellen (Art. 6 Abs. 1 lit. b DSGVO). Nehmen Sie ein Angebot online an, wünschen eine Änderung oder widerrufen, speichern wir Inhalt und Zeitpunkt als Nachweis.</p>
