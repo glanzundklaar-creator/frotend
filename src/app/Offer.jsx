@@ -62,7 +62,7 @@ export function OfferSheet({ client, id, admin, onClose, onEdit, onChanged, onOp
       text: type === 'invoice' ? T('الفاتورة بعد ما تطلع ما بتتعدّل، بس بتنلغى بفاتورة إلغاء. راجع التاريخ.') : a.monthly ? T('{0} مرة بالأسبوع، {1} بالشهر.', qty(a.monthly.perWeek), eur(a.monthly.gross)) : T('العرض ما فيه عقد دائم. رح ينعمل العقد على زيارة وحدة بالأسبوع ومدة مفتوحة.'),
       input: 'date',
       label: type === 'invoice' ? T('تاريخ التنفيذ') : T('تاريخ بداية العقد'),
-      value: a.input.serviceDate,
+      value: a.acceptance?.earliestStart > a.input.serviceDate ? a.acceptance.earliestStart : a.input.serviceDate,
       choices: [{ label: type === 'invoice' ? T('اعمل الفاتورة') : T('اعمل العقد'), tone: 'main' }]
     });
     if (!start) return null;

@@ -13,6 +13,7 @@ import { Discounts, Jobs, Requests, Reviews, Workers } from './Website';
 import { DIR, T } from '../app/lang';
 
 const TOKEN = 'gk_admin_token';
+const KNOWN = 'gk_known'; // this browser has signed in before; it gives no access by itself
 const PAGES = {
   start: [T('الرئيسية'), House, Home],
   angebote: [T('العروض'), FileText, Offers],
@@ -40,7 +41,9 @@ function Login({ client, onToken }) {
     setBusy(true);
     setError('');
     try {
-      onToken((await client.post('/auth/login', { pin })).token);
+      const r = await client.post('/auth/login', { pin, known: localStorage.getItem(KNOWN) || undefined });
+      if (r.known) localStorage.setItem(KNOWN, r.known);
+      onToken(r.token);
     } catch (err) {
       setError(err.status === 401 ? T('الرمز غلط.') : err.message);
       setPin('');

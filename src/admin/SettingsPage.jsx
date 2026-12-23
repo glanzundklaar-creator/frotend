@@ -9,7 +9,7 @@ const COMPANY = [
   ['street', T('الشارع والرقم')], ['zip', T('الرمز البريدي')], ['city', T('المدينة')], ['phone', T('الهاتف')], ['email', T('إيميل الشركة للزباين')], ['web', T('الموقع')],
   ['taxNo', T('الرقم الضريبي (Steuernummer)')], ['bank', T('اسم البنك')], ['iban', 'IBAN'], ['bic', 'BIC']
 ];
-const MISSING = { owner: T('اسم صاحب الشركة'), taxNo: T('الرقم الضريبي'), bank: T('اسم البنك'), iban: 'IBAN' };
+const MISSING = { owner: T('اسم صاحب الشركة'), taxNo: T('الرقم الضريبي'), iban: 'IBAN', name: T('اسم الشركة'), street: T('الشارع'), zip: T('الرمز البريدي'), city: T('المدينة') };
 
 function Company({ client, settings, reload }) {
   const [c, setC] = useState(settings.company);

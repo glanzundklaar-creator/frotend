@@ -504,6 +504,17 @@ export default {
   'متاح للخدمة بالمقر': ['Verfügbar', 'Available'], 'في الطريق لمهمة': ['Unterwegs', 'On the way'], 'في موقع العمل': ['Im Einsatz', 'On site'], 'خارج أوقات العمل': ['Nicht im Dienst', 'Off duty'],
 
   // messages of the server
+  'ما فيكم تبلشوا قبل {0}، لأن الزبون ما طلب بداية أبكر.': ['Beginn frühestens am {0}, da der Kunde keinen früheren Beginn verlangt hat.', 'You cannot start before {0} because the customer did not ask for an earlier start.'],
+  'في عقد شغّال لهذا العرض. اعمل فاتورة الشهر من العقد.': ['Zu diesem Angebot läuft ein Vertrag. Bitte die Monatsrechnung im Vertrag erstellen.', 'There is an active contract for this quote. Please create the monthly invoice from the contract.'],
+  'هالشهر لسا بعيد. فيك تعمل الفاتورة لحد الشهر الجاي بس.': ['Rechnungen sind höchstens für den nächsten Monat möglich.', 'Invoices are possible up to next month only.'],
+  'الزبون ألغى هالعقد.': ['Der Kunde hat diesen Vertrag widerrufen.', 'The customer has withdrawn from this contract.'],
+  'تاريخ الدفع غير صحيح.': ['Das Zahlungsdatum ist ungültig.', 'The payment date is not valid.'],
+  'رجّع العرض من الأرشيف أول.': ['Bitte das Angebot zuerst aus dem Archiv holen.', 'Please restore the quote from the archive first.'],
+  'هالإيميل انبعت أو عم ينبعت هلق.': ['Diese E-Mail wurde schon gesendet oder wird gerade gesendet.', 'This email was already sent or is being sent now.'],
+  'لسا ما انبعت الإيميل. السيرفر بيرجع يحاول لحاله.': ['Die E-Mail konnte noch nicht gesendet werden. Der Server versucht es weiter.', 'The email could not be sent yet. The server keeps trying.'],
+  'بالمخزون {0} بس.': ['Es sind nur {0} auf Lager.', 'Only {0} in stock.'],
+  'التاريخ غير صحيح.': ['Das Datum ist ungültig.', 'The date is not valid.'],
+  'انبعت الإيميل': ['E-Mail wurde gesendet', 'Email sent'],
   '{0}: اكتبها بأحرف لاتينية، لأنها بتطلع على ورق الزبون.': ['{0}: Bitte in lateinischer Schrift, der Text steht auf Kundendokumenten.', '{0}: please use Latin letters, it is printed on customer documents.'],
   '{0} غير موجود، حدّث الصفحة.': ['{0} nicht gefunden, bitte Seite neu laden.', '{0} not found, please reload the page.'],
   'كمّل الإعدادات قبل الفاتورة: {0}.': ['Vor der Rechnung in den Einstellungen ergänzen: {0}.', 'Before invoicing, complete the settings: {0}.'],

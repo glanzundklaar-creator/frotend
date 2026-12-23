@@ -15,8 +15,11 @@ export const stamp = (v) => {
 
 // Accepts "12,5" as well as digits typed on an Arabic keyboard.
 export const latinDigits = (v) => String(v ?? '').replace(/[٠-٩۰-۹]/g, (c) => c.charCodeAt(0) & 15).replace(/٫/g, ',');
+// "1.200" is one thousand two hundred, as written in Germany.
 export const toNum = (v) => {
-  const n = parseFloat(latinDigits(v).replace(',', '.'));
+  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+  const s = latinDigits(v).trim();
+  const n = parseFloat((/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s) ? s.replace(/\./g, '') : s).replace(',', '.'));
   return Number.isFinite(n) ? n : 0;
 };
 

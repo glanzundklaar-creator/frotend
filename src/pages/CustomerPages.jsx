@@ -124,6 +124,7 @@ export function OfferPage({ token, page }) {
           {a.acceptance.earliestStart ? <p className="kp-info">Wir beginnen frühestens am {dmy(a.acceptance.earliestStart)}, nach Ablauf der Widerrufsfrist.</p> : null}
           {a.whatsapp ? <a className="wa" href={a.whatsapp} target="_blank" rel="noopener noreferrer">Per WhatsApp Bescheid geben</a> : null}
           <Summary a={a} />
+          {a.withdrawal ? <p className="kp-info">Ihr Widerruf ist am {a.withdrawal.stamp} eingegangen. Wir melden uns bei Ihnen.</p> : null}
           {a.canWithdraw ? <button type="button" className="alt" onClick={() => move('withdraw')}>Vertrag widerrufen</button> : null}
         </Done>
       </Page>
