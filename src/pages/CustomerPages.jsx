@@ -51,7 +51,7 @@ function Summary({ a }) {
         <dt>Angebot</dt><dd>{a.number}</dd>
         <dt>Für</dt><dd>{[a.customer.company, a.customer.name].filter(Boolean).join(', ')}</dd>
         {a.place ? <><dt>Leistungsort</dt><dd>{a.place}</dd></> : null}
-        <dt>{a.monthly ? 'Beginn' : 'Termin'}</dt><dd>{dmy(a.serviceDate)}</dd>
+        <dt>{a.monthly ? 'Beginn' : 'Termin'}</dt><dd>{a.datePassed ? 'wird neu vereinbart' : dmy(a.serviceDate)}</dd>
       </dl>
       <div className="kp-lines">
         {a.lines.map((l, i) => <div key={i}><span>{l.desc}</span><span>{eur(l.total)}</span></div>)}
@@ -151,10 +151,11 @@ export function OfferPage({ token, page }) {
     <Page title="Angebot annehmen">
       <h1>Angebot annehmen?</h1>
       <p>Bitte prüfen Sie kurz die Angaben und bestätigen Sie. Alle Einzelheiten und die Widerrufsbelehrung finden Sie im PDF in Ihrer E-Mail.</p>
+      {a.datePassed ? <p className="kp-info">Der ursprünglich gewünschte {a.monthly ? 'Beginn' : 'Termin'} am {dmy(a.serviceDate)} ist bereits vorbei. Wir stimmen einen neuen mit Ihnen ab.</p> : null}
       {a.earlyStart ? (
         <fieldset>
-          <legend>Ihr Termin liegt innerhalb der 14-tägigen Widerrufsfrist. Wann dürfen wir beginnen?</legend>
-          <label className="kp-choice"><input type="radio" name="early" checked={early === true} onChange={() => setEarly(true)} /><span><b>Zum gewünschten Termin</b>{a.earlyStart.text}</span></label>
+          <legend>{a.datePassed ? 'Dürfen wir schon innerhalb der 14-tägigen Widerrufsfrist beginnen?' : 'Ihr Termin liegt innerhalb der 14-tägigen Widerrufsfrist. Wann dürfen wir beginnen?'}</legend>
+          <label className="kp-choice"><input type="radio" name="early" checked={early === true} onChange={() => setEarly(true)} /><span><b>{a.datePassed ? 'Ja, so bald wie möglich' : 'Zum gewünschten Termin'}</b>{a.earlyStart.text}</span></label>
           <label className="kp-choice"><input type="radio" name="early" checked={early === false} onChange={() => setEarly(false)} /><span><b>Erst nach Ablauf der Widerrufsfrist</b>Wir stimmen einen neuen Termin mit Ihnen ab.</span></label>
         </fieldset>
       ) : null}
