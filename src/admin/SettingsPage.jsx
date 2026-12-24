@@ -3,6 +3,8 @@ import { Building, Plus, Save, SlidersHorizontal, Tablet, Trash2, Unplug } from 
 import { DEVICE, stamp, toNum } from '../app/format';
 import { Btn, Empty, Field, Loading, Num, Problem, Sheet, Text, Toggle, ask, attempt, useLoad } from '../app/ui';
 import { T, nameOf } from '../app/lang';
+import { pairingLink } from '../app/pairing';
+import QrCode from './QrCode';
 
 const COMPANY = [
   ['name', T('اسم الشركة')], ['owner', T('اسم صاحب الشركة'), T('لازم يظهر على الفواتير وصفحة Impressum')], ['register', T('رقم السجل التجاري'), T('بس إذا الشركة مسجّلة')],
@@ -119,7 +121,12 @@ function Devices({ client }) {
       ) : null}
       {code ? (
         <Sheet title={T('رمز {0}', code.name)} onClose={() => { setCode(null); reload(); }}>
-          <p className="gk-p">{T('على الجهاز افتح')} <b dir="ltr">{window.location.host}/tablet.html</b>{T('، ثبّت التطبيق، واكتب هالرمز:')}</p>
+          <QrCode text={pairingLink(code.code)} label={T('رمز الربط')} />
+          <ol className="gk-steps">
+            <li>{T('امسحه بكاميرا الجهاز العادية، وثبّت التطبيق من الصفحة اللي بتفتح.')}</li>
+            <li>{T('افتح التطبيق من الشاشة الرئيسية، واضغط «امسح الرمز»، وامسحه مرة ثانية.')}</li>
+          </ol>
+          <p className="gk-p">{T('بدون كاميرا: افتح')} <b dir="ltr">{window.location.host}/tablet.html</b> {T('واكتب هالرمز:')}</p>
           <div className="gk-code" dir="ltr">{code.code}</div>
           <p className="gk-p">{T('الرمز بيشتغل مرة وحدة، وبيخلص بعد')} {code.minutes} {T('دقيقة.')}</p>
         </Sheet>

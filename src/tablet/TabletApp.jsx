@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Check, FileText, Plus, Send } from 'lucide-react';
+import { ArrowRight, Camera, Check, FileText, Plus, Send } from 'lucide-react';
 import { makeClient } from '../app/client';
 import { dmy, eur, who } from '../app/format';
 import { Badge, Brand, Btn, Empty, Host, InstallButton, LangButton, Loading, Problem, Splash, ThemeButton, ask, isInstalled, toast, useLoad, useTheme } from '../app/ui';
 import QuoteForm, { blankForm, formOf } from '../app/QuoteForm';
 import { OfferSheet, offerPdf, sendOffer } from '../app/Offer';
 import { DIR, T } from '../app/lang';
+import Scanner from './Scanner';
 
 const TOKEN = 'gk_device';
 const DRAFT = 'gk_draft';
@@ -25,12 +26,12 @@ function Pair({ client, onToken }) {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const go = async (e) => {
-    e.preventDefault();
+  const [scan, setScan] = useState(false);
+  const connect = async (value) => {
     setBusy(true);
     setError('');
     try {
-      onToken((await client.post('/devices/pair', { code })).token);
+      onToken((await client.post('/devices/pair', { code: value })).token);
     } catch (err) {
       setError(err.message);
       setBusy(false);
@@ -40,12 +41,15 @@ function Pair({ client, onToken }) {
     <div className="gk-solo">
       <img src="/logo.png" alt="Glanz & Klar" />
       <h1>{T('اربط هالجهاز')}</h1>
-      <p>{T('افتح لوحة الإدارة، وروح على «الإعدادات» وبعدها «الأجهزة». اضغط «ربط جهاز» واكتب الرمز هون. بتعملها مرة وحدة بس.')}</p>
-      <form onSubmit={go}>
+      <p>{T('افتح لوحة الإدارة، وروح على «الإعدادات» وبعدها «الأجهزة». اضغط «ربط جهاز» وامسح الرمز بالكاميرا. بتعملها مرة وحدة بس.')}</p>
+      <Btn tone="main big" icon={Camera} busy={busy} onClick={() => { setError(''); setScan(true); }}>{T('امسح الرمز')}</Btn>
+      <p>{T('أو اكتبه بإيدك')}</p>
+      <form onSubmit={(e) => { e.preventDefault(); connect(code); }}>
         <input className="gk-in code" dir="ltr" aria-label={T('رمز الربط')} autoCapitalize="characters" autoComplete="off" spellCheck={false} maxLength={9} placeholder="ABCD2345" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} />
         {error ? <p role="alert" style={{ color: 'var(--red)', fontWeight: 700 }}>{error}</p> : null}
-        <Btn tone="main big" type="submit" busy={busy} disabled={code.replace(/[^A-Z0-9]/g, '').length !== 8}>{T('اربط')}</Btn>
+        <Btn tone="big" type="submit" busy={busy} disabled={code.replace(/[^A-Z0-9]/g, '').length !== 8}>{T('اربط')}</Btn>
       </form>
+      {scan ? <Scanner onClose={() => setScan(false)} onCode={(v) => { setScan(false); setCode(v); connect(v); }} /> : null}
     </div>
   );
 }

@@ -171,7 +171,7 @@ button.gk-line:active { transform: scale(.995); }
 .gk-sheet-b { padding: 20px; overflow-y: auto; display: grid; gap: 16px; align-content: start; }
 .gk-sheet > footer { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); }
 .gk-pdf { width: 100%; height: min(72dvh, 900px); border: 0; border-radius: 12px; background: #fff; }
-.gk-steps { margin: 0; padding-inline-start: 24px; display: grid; gap: 14px; font-size: 1.05rem; }
+.gk-steps { list-style: decimal; margin: 0; padding-inline-start: 24px; display: grid; gap: 14px; font-size: 1.05rem; }
 .gk-steps svg { display: inline; vertical-align: -3px; }
 .gk-toasts { position: fixed; inset-inline: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 120; display: grid; justify-items: center; pointer-events: none; }
 .gk-toast { max-width: 560px; padding: 14px 22px; border-radius: 18px; font-weight: 700; background: #0b3a2a; color: #d1fae5; border: 1px solid #15803d; box-shadow: 0 20px 50px -18px rgba(0, 0, 0, .8); animation: gkup .28s cubic-bezier(.16, 1, .3, 1); }
@@ -197,6 +197,10 @@ button.gk-line:active { transform: scale(.995); }
 .gk-solo > p { max-width: 430px; color: var(--mut); }
 .gk-solo form { display: grid; gap: 14px; width: min(360px, 84vw); }
 .gk-solo .code { text-align: center; font: 800 1.5rem 'Manrope', sans-serif; letter-spacing: .22em; text-transform: uppercase; min-height: 64px; }
+.gk-qr { display: block; width: min(300px, 100%); margin: 0 auto; border-radius: 20px; }
+.gk-scan { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1; max-height: 58dvh; border-radius: 20px; background: #000; }
+.gk-scan video { width: 100%; height: 100%; object-fit: cover; }
+.gk-scan i { position: absolute; inset: 0; margin: auto; width: 62%; aspect-ratio: 1; max-height: 80%; border: 3px solid var(--gold); border-radius: 26px; box-shadow: 0 0 0 999px rgba(0, 0, 0, .35); }
 .gk-code { font: 800 clamp(1.8rem, 8vw, 2.8rem) 'Manrope', sans-serif; letter-spacing: .16em; text-align: center; padding: 18px; border-radius: 20px; background: var(--card2); color: var(--gold); user-select: all; }
 .gk-tick { width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); animation: gkpop .6s cubic-bezier(.16, 1.3, .3, 1); }
 
