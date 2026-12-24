@@ -64,7 +64,7 @@ export default function Hero() {
               window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
             }
           }}
-          className="flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-all absolute left-1/2 -translate-x-1/2 -top-16 cursor-pointer group z-20"
+          className="hidden [@media(min-width:768px)_and_(min-height:960px)]:flex flex-col items-center gap-1.5 opacity-80 hover:opacity-100 transition-all absolute left-1/2 -translate-x-1/2 -top-16 cursor-pointer group z-20"
           aria-label="Scroll down to services"
         >
           <span className="font-label-caps text-[9px] sm:text-[10px] tracking-[0.25em] uppercase text-white/75 group-hover:text-primary transition-colors font-bold">

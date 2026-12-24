@@ -149,6 +149,7 @@ button.gk-line:active { transform: scale(.995); }
 .gk-note p + p { margin-top: 4px; }
 .gk-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 0; }
 .gk-dl dt { color: var(--mut); }
+.gk-dl a { color: var(--pri); }
 .gk-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .gk-tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
 .gk-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
