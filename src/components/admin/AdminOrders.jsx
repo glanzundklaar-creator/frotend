@@ -505,6 +505,21 @@ export default function AdminOrders({ orders = [], onUpdateOrderStatus, onAddOrd
                 />
               </div>
 
+              <div className="sm:col-span-2">
+                <label htmlFor="order-email" className="block text-on-surface-variant mb-1 font-bold">{T('الإيميل')} *</label>
+                <input
+                  id="order-email"
+                  type="email"
+                  required
+                  pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}"
+                  dir="ltr"
+                  value={newOrderForm.clientEmail}
+                  onChange={(e) => setNewOrderForm({...newOrderForm, clientEmail: e.target.value})}
+                  placeholder="kunde@beispiel.de"
+                  className="w-full px-3 py-2 rounded-xl frosted-input text-on-surface border border-outline-variant/30"
+                />
+              </div>
+
               <div>
                 <label className="block text-on-surface-variant mb-1 font-bold">{getT('area')}</label>
                 <input

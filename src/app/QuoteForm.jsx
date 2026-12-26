@@ -48,6 +48,7 @@ export default function QuoteForm({ client, config, value: f, onChange, onSave, 
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const nameRef = useRef(null);
+  const mailRef = useRef(null);
 
   const set = (part) => { setErr(''); onChange({ ...f, ...part }); };
   const setC = (part) => set({ customer: { ...f.customer, ...part } });
@@ -82,10 +83,11 @@ export default function QuoteForm({ client, config, value: f, onChange, onSave, 
   }, [wish, client, byFloor]);
 
   const save = async () => {
-    if (!f.customer.name.trim()) {
-      setErr(T('اكتب اسم الزبون.'));
-      nameRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      nameRef.current?.querySelector('input')?.focus({ preventScroll: true });
+    const lack = !f.customer.name.trim() ? [nameRef, T('اكتب اسم الزبون.')] : !f.customer.email.trim() ? [mailRef, T('اكتب إيميل الزبون.')] : !/^\S+@\S+\.[A-Za-z]{2,}$/.test(f.customer.email.trim()) ? [mailRef, T('الإيميل مكتوب غلط.')] : null;
+    if (lack) {
+      setErr(lack[1]);
+      lack[0].current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      lack[0].current?.querySelector('input')?.focus({ preventScroll: true });
       return;
     }
     setBusy(true);
@@ -117,7 +119,7 @@ export default function QuoteForm({ client, config, value: f, onChange, onSave, 
             <Field label={T('الرمز البريدي (PLZ)')}><Num whole maxLength={5} value={f.customer.zip} onChange={(v) => setC({ zip: v })} /></Field>
             <Field label={T('المدينة')}><Text {...latin} value={f.customer.city} onChange={(v) => setC({ city: v })} /></Field>
             <Field label={T('الهاتف')}><Text {...latin} type="tel" dir="ltr" value={f.customer.phone} onChange={(v) => setC({ phone: v })} /></Field>
-            <Field label={T('الإيميل')} hint={T('لهون بينبعت العرض')}><Text {...latin} type="email" inputMode="email" autoCapitalize="none" dir="ltr" value={f.customer.email} onChange={(v) => setC({ email: v })} /></Field>
+            <div ref={mailRef}><Field label={`${T('الإيميل')} *`} hint={T('لهون بينبعت العرض')}><Text {...latin} type="email" inputMode="email" autoCapitalize="none" dir="ltr" value={f.customer.email} onChange={(v) => setC({ email: v })} /></Field></div>
           </div>
         </section>
 

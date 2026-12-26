@@ -9,7 +9,7 @@ import QrCode from './QrCode';
 const COMPANY = [
   ['name', T('اسم الشركة')], ['owner', T('اسم صاحب الشركة'), T('لازم يظهر على الفواتير وصفحة Impressum')], ['register', T('رقم السجل التجاري'), T('بس إذا الشركة مسجّلة')],
   ['street', T('الشارع والرقم')], ['zip', T('الرمز البريدي')], ['city', T('المدينة')], ['phone', T('الهاتف')], ['email', T('إيميل الشركة للزباين')], ['web', T('الموقع')],
-  ['taxNo', T('الرقم الضريبي (Steuernummer)')], ['bank', T('اسم البنك')], ['iban', 'IBAN'], ['bic', 'BIC']
+  ['taxNo', T('الرقم الضريبي (Steuernummer)')], ['bank', T('اسم البنك')], ['holder', T('صاحب الحساب'), T('الاسم متل ما هو بالبنك')], ['iban', 'IBAN'], ['bic', 'BIC']
 ];
 const MISSING = { owner: T('اسم صاحب الشركة'), taxNo: T('الرقم الضريبي'), iban: 'IBAN', name: T('اسم الشركة'), street: T('الشارع'), zip: T('الرمز البريدي'), city: T('المدينة') };
 

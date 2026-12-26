@@ -10,13 +10,13 @@ const contractState = (d) => (d.cancelledAt ? 'ended' : 'active');
 
 const search = (list, q) => {
   const s = q.trim().toLowerCase();
-  return s ? list.filter((d) => `${d.number} ${d.refNumber} ${who(d.customer)}`.toLowerCase().includes(s)) : list;
+  return s ? list.filter((d) => `${d.number} ${d.refNumber} ${d.customer.number || ''} ${who(d.customer)}`.toLowerCase().includes(s)) : list;
 };
 
 function Row({ d, state, note, amount, onOpen }) {
   return (
     <button type="button" className="gk-line" onClick={onOpen}>
-      <div><b>{who(d.customer)}</b><small><span dir="ltr">{d.number}</span> · {note}</small></div>
+      <div><b>{who(d.customer)}</b><small><span dir="ltr">{d.number}</span> · {d.customer.number ? <><span dir="ltr">{d.customer.number}</span> · </> : null}{note}</small></div>
       <div className="end"><span className="num" dir="ltr">{eur(amount)}</span><Badge status={state} /></div>
     </button>
   );
@@ -42,7 +42,7 @@ export function Invoices({ client, data, reload, go, id }) {
   return (
     <>
       <h1>{T('الفواتير')}</h1>
-      <input className="gk-in" type="search" placeholder={T('دوّر على اسم أو رقم…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="gk-in" type="search" placeholder={T('دوّر على اسم، رقم زبون، رقم فاتورة…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="gk-chips">{[['all', T('الكل')], ['open', T('بانتظار الدفع')], ['overdue', T('متأخرة')], ['paid', T('مدفوعة')], ['storno', T('ملغاة')]].map(([k, t]) => <button key={k} type="button" className="gk-chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>)}</div>
       {list.length ? <div className="gk-list">{list.map((x) => <Row key={x._id} d={x} state={invoiceState(x)} amount={x.calc.gross} note={x.type === 'storno' ? T('إلغاء {0}', x.refNumber) : `${dmy(x.date)}${x.period ? ` · ${monthName(x.period)}` : ''}`} onOpen={() => go('rechnungen', x._id)} />)}</div> : <Empty icon={Receipt}>{all.length ? T('ما في فواتير بهالفلتر.') : T('لسا ما في فواتير. الفاتورة بتنعمل من عرض مقبول.')}</Empty>}
       {d ? (
@@ -59,6 +59,7 @@ export function Invoices({ client, data, reload, go, id }) {
           <div className="gk-row gk-between"><Badge status={invoiceState(d)} /><span className="gk-sum num" dir="ltr" style={{ fontSize: '1.6rem' }}>{eur(d.calc.gross)}</span></div>
           <dl className="gk-dl">
             <dt>{T('الزبون')}</dt><dd>{who(d.customer)}</dd>
+            {d.customer.number ? <><dt>{T('رقم الزبون')}</dt><dd dir="ltr" style={{ textAlign: START }}>{d.customer.number}</dd></> : null}
             <dt>{T('التاريخ')}</dt><dd>{dmy(d.date)}</dd>
             {d.period ? <><dt>{T('عن شهر')}</dt><dd>{monthName(d.period)}</dd></> : <><dt>{T('تاريخ التنفيذ')}</dt><dd>{dmy(d.serviceDate)}</dd></>}
             {d.type === 'invoice' ? <><dt>{T('آخر موعد للدفع')}</dt><dd>{dmy(d.dueDate)}</dd></> : null}
@@ -121,7 +122,7 @@ export function Contracts({ client, data, reload, go, id }) {
   return (
     <>
       <h1>{T('العقود')}</h1>
-      <input className="gk-in" type="search" placeholder={T('دوّر على اسم أو رقم…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="gk-in" type="search" placeholder={T('دوّر على اسم، رقم زبون، رقم فاتورة…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="gk-chips">{[['active', T('شغّالة')], ['ended', T('منتهية')], ['all', T('الكل')]].map(([k, t]) => <button key={k} type="button" className="gk-chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>)}</div>
       {list.length ? <div className="gk-list">{list.map((x) => <Row key={x._id} d={x} state={contractState(x)} amount={x.terms.gross} note={T('{0}× بالأسبوع · من {1} · المبلغ بالشهر', x.terms.perWeek, dmy(x.terms.start))} onOpen={() => go('vertraege', x._id)} />)}</div> : <Empty icon={FileSignature}>{all.length ? T('ما في عقود بهالفلتر.') : T('لسا ما في عقود. العقد بينعمل من عرض مقبول.')}</Empty>}
       {d ? (
@@ -138,6 +139,7 @@ export function Contracts({ client, data, reload, go, id }) {
           <div className="gk-row gk-between"><Badge status={contractState(d)} /><span><span className="gk-sum num" dir="ltr" style={{ fontSize: '1.6rem' }}>{eur(d.terms.gross)}</span> {T('بالشهر')}</span></div>
           <dl className="gk-dl">
             <dt>{T('الزبون')}</dt><dd>{who(d.customer)}</dd>
+            {d.customer.number ? <><dt>{T('رقم الزبون')}</dt><dd dir="ltr" style={{ textAlign: START }}>{d.customer.number}</dd></> : null}
             <dt>{T('المكان')}</dt><dd>{d.addr}</dd>
             <dt>{T('بيبلّش')}</dt><dd>{dmy(d.terms.start)}</dd>
             <dt>{T('الزيارات')}</dt><dd>{d.terms.perWeek}{T('× بالأسبوع')}</dd>

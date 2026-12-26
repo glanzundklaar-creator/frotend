@@ -648,6 +648,7 @@ Anfrage gesendet über Glanz & Klar (Bautzen).`;
                     <input 
                       type="email" 
                       required
+                      pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t('form.email.placeholder')}

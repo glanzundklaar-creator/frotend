@@ -37,7 +37,7 @@ export default function Offers({ client, data, reload, go, id }) {
 
   const list = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return data.offers.filter((a) => (filter === 'archived' ? a.archivedAt : !a.archivedAt && (filter === 'all' || a.status === filter)) && (!s || `${a.number} ${who(a.customer)} ${a.customer.phone} ${a.customer.email} ${a.customer.city}`.toLowerCase().includes(s)));
+    return data.offers.filter((a) => (filter === 'archived' ? a.archivedAt : !a.archivedAt && (filter === 'all' || a.status === filter)) && (!s || `${a.number} ${a.customer.number || ''} ${who(a.customer)} ${a.customer.phone} ${a.customer.email} ${a.customer.city}`.toLowerCase().includes(s)));
   }, [data.offers, filter, q]);
 
   if (editing || id === 'neu') {
@@ -46,7 +46,7 @@ export default function Offers({ client, data, reload, go, id }) {
   return (
     <>
       <div className="gk-row gk-between"><h1>{T('العروض')}</h1><Btn tone="main" icon={Plus} onClick={() => open('neu')}>{T('عرض جديد')}</Btn></div>
-      <input className="gk-in" type="search" placeholder={T('دوّر على اسم، رقم عرض، تلفون…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
+      <input className="gk-in" type="search" placeholder={T('دوّر على اسم، رقم زبون، رقم عرض، تلفون…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
       <div className="gk-chips">{FILTERS.map(([k, t]) => <button key={k} type="button" className="gk-chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{t}</button>)}</div>
       {list.length ? (
         <div className="gk-list">
@@ -54,7 +54,7 @@ export default function Offers({ client, data, reload, go, id }) {
             const Icon = ICON[a.source.kind] || Laptop;
             return (
               <button key={a._id} type="button" className="gk-line" onClick={() => open(a._id)}>
-                <div><b>{who(a.customer)}</b><small><span dir="ltr">{a.number}</span> · {dmy(a.date)} · <Icon size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> {DEVICE[a.source.kind]}</small></div>
+                <div><b>{who(a.customer)}</b><small><span dir="ltr">{a.number}</span> · {a.customer.number ? <><span dir="ltr">{a.customer.number}</span> · </> : null}{dmy(a.date)} · <Icon size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> {DEVICE[a.source.kind]}</small></div>
                 <div className="end"><span className="num" dir="ltr">{eur(a.calc.gross)}</span><Badge status={a.archivedAt ? 'archived' : a.status} /></div>
               </button>
             );

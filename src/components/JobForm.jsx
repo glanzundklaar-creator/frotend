@@ -5,9 +5,11 @@ import { api } from '../services/api';
 export default function JobForm({ isOpen, onClose }) {
   const { t } = useTranslation();
   const [submitting, setSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
   
   const [formData, setFormData] = useState({
     name: '',
+    email: '',
     age: '',
     license: 'B',
     experience: '0-1',
@@ -24,17 +26,22 @@ export default function JobForm({ isOpen, onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setSubmitting(true);
+    setFailed(false);
 
     try {
       await api.submitJob(formData);
     } catch {
+      setFailed(true);
+      return;
     } finally {
       setSubmitting(false);
     }
 
     const message = `*Bewerbung bei Glanz & Klar*
 *Name:* ${formData.name}
+*E-Mail:* ${formData.email}
 *Age:* ${formData.age}
 *License:* ${formData.license}
 *Experience:* ${formData.experience} Years
@@ -80,6 +87,12 @@ export default function JobForm({ isOpen, onClose }) {
                   <input required type="text" name="name" value={formData.name} onChange={handleChange} className="bg-background border border-outline-variant/30 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors" />
                 </div>
                 
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="job-email" className="font-label-sm text-primary uppercase tracking-widest text-[11px]">{t('job.email')} *</label>
+                  <input id="job-email" required type="email" autoComplete="email" maxLength={160} pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}" dir="ltr" name="email" value={formData.email} onChange={handleChange} placeholder={t('form.email.placeholder')} className="bg-background border border-outline-variant/30 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors" />
+                  <span className="text-[12px] text-on-surface-variant">{t('job.email.hint')}</span>
+                </div>
+
                 <div className="flex flex-col gap-2">
                   <label className="font-label-sm text-primary uppercase tracking-widest text-[11px]">{t('job.age')} *</label>
                   <input required type="number" name="age" value={formData.age} onChange={handleChange} className="bg-background border border-outline-variant/30 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors" />
@@ -136,7 +149,9 @@ export default function JobForm({ isOpen, onClose }) {
                 <textarea name="note" value={formData.note} onChange={handleChange} rows="3" className="bg-background border border-outline-variant/30 rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
               </div>
 
-              <button type="submit" className="mt-4 w-full py-5 rounded-2xl bg-primary text-background font-display-lg text-[20px] hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30 flex items-center justify-center gap-3 cursor-pointer">
+              {failed && <p role="alert" className="text-red-500 font-bold">{t('job.failed')}</p>}
+
+              <button type="submit" disabled={submitting} className="mt-4 w-full py-5 rounded-2xl bg-primary text-background font-display-lg text-[20px] hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30 flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60">
                 <span className="material-symbols-outlined">send</span>
                 {t('job.send')}
               </button>

@@ -248,9 +248,9 @@ export function PrivacyPage() {
       <p>Wenn Sie uns eine Anfrage senden oder wir ein Angebot für Sie erstellen, verarbeiten wir Name, Anschrift, Telefonnummer, E-Mail-Adresse und Angaben zum Objekt, um das Angebot, den Vertrag und die Rechnung zu erstellen (Art. 6 Abs. 1 lit. b DSGVO). Nehmen Sie ein Angebot online an, wünschen eine Änderung oder widerrufen, speichern wir Inhalt und Zeitpunkt als Nachweis.</p>
       <p>Rechnungen und Geschäftsunterlagen bewahren wir so lange auf, wie es das Steuer- und Handelsrecht verlangt (Art. 6 Abs. 1 lit. c DSGVO). Andere Anfragen löschen wir, sobald sie erledigt sind.</p>
       <h2>4. E-Mail-Versand</h2>
-      <p>Angebote und Bestätigungen versenden wir über Brevo (Sendinblue). Brevo erhält dafür Ihre E-Mail-Adresse, Ihren Namen und den Inhalt der Nachricht.</p>
+      <p>Angebote, Bestätigungen und Antworten auf Bewerbungen versenden wir über Brevo (Sendinblue). Brevo erhält dafür Ihre E-Mail-Adresse, Ihren Namen und den Inhalt der Nachricht.</p>
       <h2>5. Bewerbungen und Bewertungen</h2>
-      <p>Bewerbungsdaten nutzen wir nur für das Bewerbungsverfahren (§ 26 BDSG). Bewertungen veröffentlichen wir nach einer Prüfung mit dem Namen, den Sie angeben. Sie können jederzeit die Löschung verlangen.</p>
+      <p>Bewerbungsdaten nutzen wir nur für das Bewerbungsverfahren (§ 26 BDSG). Unsere Antwort senden wir an die E-Mail-Adresse, die Sie im Formular angeben. Bewertungen veröffentlichen wir nach einer Prüfung mit dem Namen, den Sie angeben. Sie können jederzeit die Löschung verlangen.</p>
       <h2>6. WhatsApp und Google Maps</h2>
       <p>Wenn Sie auf eine WhatsApp-Schaltfläche tippen, öffnet sich WhatsApp (Meta), und es gelten dessen Bestimmungen. Eine Karte von Google Maps wird erst geladen, wenn Sie das ausdrücklich anklicken. Erst dann erhält Google Ihre IP-Adresse (Art. 6 Abs. 1 lit. a DSGVO).</p>
       <h2>7. Ihre Rechte</h2>

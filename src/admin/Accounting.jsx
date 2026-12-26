@@ -10,7 +10,7 @@ const ACTION = {
   login: T('دخول للوحة'), 'angebot.created': T('عرض جديد'), 'angebot.edited': T('تعديل عرض'), 'angebot.sent': T('إرسال عرض'), 'angebot.accepted': T('قبول عرض'), 'angebot.change_requested': T('طلب تعديل'),
   'angebot.archived': T('أرشفة عرض'), 'angebot.restored': T('رجوع من الأرشيف'), 'withdrawal.received': T('إلغاء من زبون'), 'invoice.created': T('فاتورة جديدة'), 'invoice.paid': T('دفع فاتورة'), 'invoice.unpaid': T('تراجع عن دفع'), 'invoice.cancelled': T('إلغاء فاتورة'),
   'contract.created': T('عقد جديد'), 'contract.ended': T('إنهاء عقد'), 'settings.saved': T('تعديل الإعدادات'), 'device.created': T('رمز جهاز جديد'), 'device.connected': T('ربط جهاز'), 'device.disconnected': T('فصل جهاز'),
-  'material.created': T('مادة جديدة'), 'material.edited': T('تعديل مادة'), 'material.in': T('وارد مخزون'), 'material.out': T('صادر مخزون'), 'material.deleted': T('حذف مادة'), 'finance.created': T('تسجيل مبلغ'), 'finance.edited': T('تعديل مبلغ'), 'finance.deleted': T('حذف مبلغ')
+  'material.created': T('مادة جديدة'), 'material.edited': T('تعديل مادة'), 'material.in': T('وارد مخزون'), 'material.out': T('صادر مخزون'), 'material.deleted': T('حذف مادة'), 'job.replied': T('رد على طلب توظيف'), 'finance.created': T('تسجيل مبلغ'), 'finance.edited': T('تعديل مبلغ'), 'finance.deleted': T('حذف مبلغ')
 };
 const actor = (a) => (a === 'admin' ? T('الإدارة') : a === 'customer' ? T('الزبون') : String(a || '').replace(/^device:/, ''));
 
@@ -50,7 +50,7 @@ function Log({ client, onBack }) {
       <div className="gk-row"><button type="button" className="gk-ic" aria-label={T('رجوع')} onClick={onBack}><ArrowRight size={20} /></button><h1>{T('سجل العمليات')}</h1></div>
       {error && !data ? <Problem error={error} onRetry={reload} /> : !data ? <Loading /> : (
         <>
-          {data.mails.length ? <section className="gk-card"><h2>{T('إيميلات لسا ما انبعتت')}</h2><ul className="gk-log">{data.mails.map((m) => <li key={m._id}><time className="num" dir="ltr">{stamp(m.createdAt)}</time><span>{m.kind === 'company' ? T('إشعار للشركة') : T('إيميل للزبون')} <button type="button" className="gk-chip" onClick={async () => { await attempt(() => client.post(`/accounting/mails/${m._id}/retry`), T('انبعت الإيميل')); reload(); }}>{T('إرسال مرة ثانية')}</button></span></li>)}</ul></section> : null}
+          {data.mails.length ? <section className="gk-card"><h2>{T('إيميلات لسا ما انبعتت')}</h2><ul className="gk-log">{data.mails.map((m) => <li key={m._id}><time className="num" dir="ltr">{stamp(m.createdAt)}</time><span>{m.kind === 'company' ? T('إشعار للشركة') : m.kind === 'job_reply' ? T('رد على طلب توظيف') : T('إيميل للزبون')} <button type="button" className="gk-chip" onClick={async () => { await attempt(() => client.post(`/accounting/mails/${m._id}/retry`), T('انبعت الإيميل')); reload(); }}>{T('إرسال مرة ثانية')}</button></span></li>)}</ul></section> : null}
           {data.withdrawals.length ? <section className="gk-card"><h2>{T('طلبات الإلغاء (Widerruf)')}</h2><ul className="gk-log">{data.withdrawals.map((w) => <li key={w._id}><time className="num" dir="ltr">{stamp(w.receivedAt)}</time><span dir="auto"><b>{w.name}</b> · {w.number} · {w.email}{w.angebot ? '' : T(' · ما لقينا عقد مطابق، راجعه')}</span></li>)}</ul></section> : null}
           <section className="gk-card"><h2>{T('آخر 500 عملية')}</h2><ul className="gk-log">{data.log.map((l) => <li key={l._id}><time className="num" dir="ltr">{stamp(l.at)}</time><span><b>{ACTION[l.action] || l.action}</b> {l.ref ? <span dir="auto">{l.ref}</span> : null} <span className="gk-mut">· {actor(l.actor)}</span></span></li>)}</ul></section>
         </>
@@ -76,7 +76,7 @@ export default function Accounting({ client, go, id, data: shared }) {
     return data.entries.filter((e) => {
       const kind = filter === 'all' || (filter === 'money' ? e.paidAt : filter === 'invoice' ? ['invoice', 'storno'].includes(e.kind) : e.kind === filter);
       const day = filter === 'money' ? e.paidAt : e.date;
-      return kind && (!month || day.startsWith(month)) && (!s || `${e.number} ${e.who} ${e.ref || ''}`.toLowerCase().includes(s));
+      return kind && (!month || day.startsWith(month)) && (!s || `${e.number} ${e.customerNo || ''} ${e.who} ${e.ref || ''}`.toLowerCase().includes(s));
     });
   }, [data, filter, month, q]);
 
@@ -136,13 +136,13 @@ export default function Accounting({ client, go, id, data: shared }) {
             </table>
           </div>
           <h2>{T('كل العمليات')}{month ? `: ${MONTHS[Number(month.slice(5)) - 1]}` : ''}</h2>
-          <input className="gk-in" type="search" placeholder={T('دوّر على اسم أو رقم…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="gk-in" type="search" placeholder={T('دوّر على اسم، رقم زبون، رقم فاتورة…')} aria-label={T('بحث')} value={q} onChange={(e) => setQ(e.target.value)} />
           <div className="gk-chips">{FILTERS.map(([k, x]) => <button key={k} type="button" className="gk-chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{x}</button>)}</div>
           {rows.length ? (
             <div className="gk-list">
               {rows.slice(0, limit).map((e) => (
                 <button key={`${e.kind}${e.id}`} type="button" className="gk-line" onClick={() => open(e)}>
-                  <div><b>{e.who || KIND[e.kind]}</b><small>{KIND[e.kind]}{e.kind === 'income' || e.kind === 'expense' ? '' : <> <span dir="ltr">{e.number}</span></>} · {dmy(e.date)}{e.paidAt && e.paidAt !== e.date ? T(' · الدفع {0}', dmy(e.paidAt)) : ''}</small></div>
+                  <div><b>{e.who || KIND[e.kind]}</b><small>{KIND[e.kind]}{e.kind === 'income' || e.kind === 'expense' ? '' : <> <span dir="ltr">{e.number}</span>{e.customerNo ? <> · <span dir="ltr">{e.customerNo}</span></> : null}</>} · {dmy(e.date)}{e.paidAt && e.paidAt !== e.date ? T(' · الدفع {0}', dmy(e.paidAt)) : ''}</small></div>
                   <div className="end"><span className="num" dir="ltr">{e.kind === 'expense' ? '−' : ''}{eur(e.amount)}</span><Badge status={e.status} /></div>
                 </button>
               ))}

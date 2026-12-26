@@ -99,6 +99,7 @@ export function OfferSheet({ client, id, admin, onClose, onEdit, onChanged, onOp
       ) : null}
       <dl className="gk-dl">
         <dt>{T('الزبون')}</dt><dd>{who(a.customer)}{a.customer.kind === 'business' ? T(' (شركة)') : ''}</dd>
+        {a.customer.number ? <><dt>{T('رقم الزبون')}</dt><dd dir="ltr" style={{ textAlign: START }}>{a.customer.number}</dd></> : null}
         {a.customer.phone ? <><dt>{T('الهاتف')}</dt><dd><a href={`tel:${a.customer.phone.replace(/[^\d+]/g, '')}`} dir="ltr">{a.customer.phone}</a></dd></> : null}
         {a.customer.email ? <><dt>{T('الإيميل')}</dt><dd dir="ltr" style={{ textAlign: START }}>{a.customer.email}</dd></> : null}
         <dt>{T('المكان')}</dt><dd>{place(a) || '—'}</dd>

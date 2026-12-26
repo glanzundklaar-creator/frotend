@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { T } from '../../app/lang';
 
-export default function AdminJobs({ jobs = [], onUpdateJobStatus, onDeleteJob }) {
+export default function AdminJobs({ jobs = [], onUpdateJobStatus, onReply, onDeleteJob }) {
   const { i18n } = useTranslation();
   const lang = i18n.language;
   const [filterStatus, setFilterStatus] = useState('all');
@@ -65,7 +65,8 @@ export default function AdminJobs({ jobs = [], onUpdateJobStatus, onDeleteJob })
           { id: 'all', de: 'Alle', en: 'All', ar: 'الكل' },
           { id: 'new', de: 'Neu', en: 'New', ar: 'جديد' },
           { id: 'contacted', de: 'Kontaktiert', en: 'Contacted', ar: 'تم التواصل' },
-          { id: 'hired', de: 'Eingestellt', en: 'Hired', ar: 'تم التوظيف' }
+          { id: 'hired', de: 'Eingestellt', en: 'Hired', ar: 'تم التوظيف' },
+          { id: 'rejected', de: 'Abgelehnt', en: 'Rejected', ar: 'مرفوض' }
         ].map((tab) => (
           <button
             key={tab.id}
@@ -102,6 +103,7 @@ export default function AdminJobs({ jobs = [], onUpdateJobStatus, onDeleteJob })
                   <p className="text-xs text-primary font-bold">
                     {job.city} • {job.age} {T('سنة')}
                   </p>
+                  {job.email ? <a href={`mailto:${job.email}`} dir="ltr" className="text-xs text-on-surface-variant underline break-all">{job.email}</a> : <span className="text-xs text-amber-500">{T('طلب قديم بدون إيميل')}</span>}
                 </div>
 
                 <button
@@ -142,10 +144,24 @@ export default function AdminJobs({ jobs = [], onUpdateJobStatus, onDeleteJob })
                 </p>
               )}
 
+              {job.reply ? (
+                <div className="text-xs text-on-surface bg-surface-container-low/50 p-3 rounded-xl border border-outline-variant/20">
+                  <b>{job.reply.decision === 'hired' ? T('انبعت قبول') : T('انبعت رفض')} · {new Date(job.reply.at).toLocaleDateString('de-DE')}</b>
+                  <p dir="auto" className="mt-1 text-on-surface-variant whitespace-pre-line">{job.reply.reason}</p>
+                </div>
+              ) : null}
+
+              {job.email ? (
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button" onClick={() => onReply(job, 'hired')} className="py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 border border-emerald-500/40 text-xs font-black cursor-pointer">{T('قبول وإرسال الرد')}</button>
+                  <button type="button" onClick={() => onReply(job, 'rejected')} className="py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 text-xs font-black cursor-pointer">{T('رفض وإرسال الرد')}</button>
+                </div>
+              ) : null}
+
               <div className="pt-2 border-t border-outline-variant/20 flex items-center justify-between gap-2">
                 <select
                   value={job.status || 'new'}
-                  onChange={(e) => onUpdateJobStatus && onUpdateJobStatus(job.id, e.target.value)}
+                  onChange={(e) => (job.email && ['hired', 'rejected'].includes(e.target.value) ? onReply(job, e.target.value) : onUpdateJobStatus(job.id, e.target.value))}
                   className="bg-surface-container-highest border border-outline-variant/30 rounded-xl px-3 py-1.5 text-xs font-bold text-on-surface cursor-pointer focus:outline-none focus:border-primary"
                 >
                   {Object.keys(statusLabels).map((st) => (
